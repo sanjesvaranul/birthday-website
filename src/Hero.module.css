@@ -1,0 +1,235 @@
+/* Hero.module.css */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ── Video background ── */
+.videoWrap {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.35;
+  filter: saturate(1.4) contrast(1.1);
+}
+
+.videoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(13,13,20,0.85) 0%,
+    rgba(13,13,20,0.4)  40%,
+    rgba(13,13,20,0.5)  60%,
+    rgba(13,13,20,0.95) 100%
+  );
+}
+
+/* ── Ambient orbs ── */
+.orbs { position: absolute; inset: 0; pointer-events: none; }
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: float 8s ease-in-out infinite;
+}
+
+.orb1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(245,158,11,0.18) 0%, transparent 70%);
+  top: -200px; left: -200px;
+  animation-delay: 0s;
+}
+
+.orb2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(194,65,12,0.15) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation-delay: -3s;
+}
+
+.orb3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(252,211,77,0.12) 0%, transparent 70%);
+  top: 40%; left: 60%;
+  animation-delay: -5s;
+}
+
+/* ── Content ── */
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem 1.5rem 8rem;
+  max-width: 900px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.contentVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Happy birthday text ── */
+.name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.nameHappy {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--amber-light);
+  letter-spacing: 0.08em;
+  animation: fadeIn 0.8s var(--ease-out) 0.3s both;
+}
+
+.nameLetters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.05em;
+}
+
+.nameLetter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 12vw, 8rem);
+  color: var(--cream);
+  line-height: 0.95;
+  display: inline-block;
+  animation: letterDrop 0.6s var(--ease-spring) both;
+  /* Background shimmer on hover */
+  background: linear-gradient(
+    90deg,
+    var(--cream) 0%,
+    var(--amber-light) 50%,
+    var(--cream) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: filter 0.3s;
+}
+
+.nameLetter:hover {
+  filter: drop-shadow(0 0 16px var(--amber));
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes letterDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-5deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+/* ── Age badge ── */
+.ageBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 0.6rem 1.5rem;
+  background: rgba(245,158,11,0.06);
+  backdrop-filter: blur(8px);
+  margin: 1rem auto;
+  animation: fadeUp 0.8s var(--ease-out) 1.2s both;
+}
+
+.ageNumber {
+  font-family: var(--font-accent);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--amber);
+  text-shadow: 0 0 30px rgba(245,158,11,0.5);
+}
+
+.ageLabel {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* ── Date ── */
+.date {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--muted);
+  margin: 0.5rem 0 2rem;
+  animation: fadeIn 0.8s var(--ease-out) 1.5s both;
+}
+
+/* ── CTA ── */
+.scrollCta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--amber-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  animation: fadeUp 0.8s var(--ease-out) 1.8s both;
+  transition: color var(--duration-fast);
+}
+
+.scrollCta svg {
+  animation: float 2s ease-in-out infinite;
+}
+
+.scrollCta:hover { color: var(--gold); text-decoration: none; }
+
+/* ── Corner ornament ── */
+.cornerOrnament {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  animation: spin-slow 20s linear infinite;
+  opacity: 0.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .content { padding-bottom: 6rem; }
+  .cornerOrnament { width: 40px; height: 40px; top: 1rem; right: 1rem; }
+}

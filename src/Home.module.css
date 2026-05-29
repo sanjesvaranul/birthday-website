@@ -1,0 +1,83 @@
+/* Home.module.css */
+.flourish {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6) 0;
+  overflow: hidden;
+}
+
+.flourishSvg {
+  width: 200px;
+  height: 20px;
+}
+
+/* ── Footer ── */
+.footer {
+  padding: var(--space-16) var(--space-6) var(--space-8);
+  text-align: center;
+}
+
+.footerInner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.footerDivider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+.footerDivider::before,
+.footerDivider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.footerStar {
+  color: var(--amber);
+  font-size: 1.2rem;
+}
+
+.footerQuote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 480px;
+  text-align: center;
+}
+
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid var(--border);
+  color: var(--amber);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.6rem 1.25rem;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s var(--ease-spring);
+}
+.shareBtn:hover {
+  background: rgba(245,158,11,0.15);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.footerCopy {
+  font-size: 0.75rem;
+  color: rgba(156,163,175,0.5);
+  letter-spacing: 0.05em;
+}

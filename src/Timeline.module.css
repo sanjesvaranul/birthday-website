@@ -1,0 +1,206 @@
+/* Timeline.module.css */
+.timeline {
+  padding: var(--space-24) var(--space-6);
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.timelineVisible { opacity: 1; }
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--cream);
+  line-height: 1.1;
+}
+.title em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* ── Spine (vertical line) ── */
+.spineWrap {
+  position: absolute;
+  left: 50%;
+  top: 280px;
+  bottom: 2rem;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.spine {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--earth) 10%,
+    var(--amber) 50%,
+    var(--earth) 90%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+/* ── List ── */
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  position: relative;
+}
+
+/* ── Item ── */
+.item {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  align-items: start;
+  gap: 0 1rem;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+
+.item.itemLeft  { transform: translateX(-30px); }
+.item.itemRight { transform: translateX(30px); }
+
+.itemVisible {
+  opacity: 1;
+  transform: translateX(0) !important;
+}
+
+/* ── Node (emoji on spine) ── */
+.node {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 4px;
+}
+
+.nodeEmoji {
+  width: 44px;
+  height: 44px;
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+}
+
+.item:hover .nodeEmoji {
+  transform: scale(1.15);
+  box-shadow: 0 0 20px rgba(245,158,11,0.3);
+}
+
+/* ── Card ── */
+.card {
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.item:hover .card {
+  border-color: rgba(245,158,11,0.4);
+  box-shadow: var(--shadow-card);
+}
+
+/* Left card goes in col 1, right card goes in col 3 */
+.itemLeft .card  { grid-column: 1; grid-row: 1; text-align: right; }
+.itemLeft .node  { grid-column: 2; }
+
+.itemRight .card { grid-column: 3; grid-row: 1; text-align: left; }
+.itemRight .node { grid-column: 2; }
+
+.cardYear {
+  font-family: var(--font-accent);
+  font-size: 2rem;
+  color: var(--amber);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.cardDesc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── Highlight card ── */
+.itemHighlight .card {
+  background: linear-gradient(135deg, rgba(245,158,11,0.08) 0%, var(--navy-mid) 60%);
+  border-color: rgba(245,158,11,0.35);
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245,158,11,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Mobile: single column ── */
+@media (max-width: 640px) {
+  .spineWrap { left: 22px; }
+
+  .item {
+    grid-template-columns: 44px 1fr;
+    grid-template-rows: auto;
+  }
+
+  .node,
+  .itemLeft .node,
+  .itemRight .node {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .card,
+  .itemLeft .card,
+  .itemRight .card {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+  }
+
+  .item.itemLeft  { transform: translateX(-20px); }
+  .item.itemRight { transform: translateX(-20px); }
+}

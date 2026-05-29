@@ -1,0 +1,363 @@
+/* Envelope.module.css */
+.section {
+  position: relative;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(135deg, rgba(194, 65, 12, 0.15), rgba(245, 158, 11, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  scroll-snap-align: start;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  animation: fadeInUp 0.8s var(--ease-out) forwards;
+  opacity: 0;
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-top: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.title em {
+  color: var(--amber);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+/* ── Envelope ── */
+.envelopeWrapper {
+  perspective: 1200px;
+  margin: 3rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  perspective-origin: center center;
+  transition: transform 0.3s var(--ease-out);
+  cursor: pointer;
+}
+
+.envelope:hover:not(.envelopeOpen) {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.envelopeBody {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #C2410C 0%, #DC2626 100%);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+/* ── Back Flap (underside) ── */
+.backFlap {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(135deg, #A01A04, #B72C1F);
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.backFlapFold {
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 180px solid rgba(0, 0, 0, 0.08);
+  opacity: 0.3;
+}
+
+/* ── Front Flap (closure) ── */
+.frontFlap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to bottom, #EF4444, #DC2626);
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.frontFlapOpen {
+  transform: rotateX(160deg);
+}
+
+.frontFlapFold {
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 90px solid rgba(0, 0, 0, 0.1);
+  opacity: 0.4;
+  position: absolute;
+  top: 0;
+}
+
+/* ── Seal (Lock icon) ── */
+.seal {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--amber), var(--rust));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+  z-index: 3;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.envelope:hover .seal {
+  transform: translateX(-50%) scale(1.1);
+}
+
+.seal svg {
+  stroke-width: 1.5;
+}
+
+/* ── Letter inside ── */
+.letter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  width: 85%;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #FEF9F0, #FFFBEB);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  text-align: center;
+  line-height: 28px;
+}
+
+.letterText {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: #78350F;
+  margin: 0;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* ── PIN Input Section ── */
+.pinSection {
+  margin: 3rem 0 2rem;
+  animation: slideUp 0.6s var(--ease-out) forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pinLabel {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.pinInputWrapper {
+  perspective: 1000px;
+}
+
+.pinInputContainer {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.pinDigit {
+  width: 52px;
+  height: 52px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--amber);
+  transition: all 0.2s var(--ease-out);
+}
+
+.pinInput {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: all;
+  cursor: text;
+}
+
+.pinInput:focus ~ .pinDigit {
+  border-color: var(--amber);
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.pinInput:disabled ~ .pinDigit {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Feedback Messages ── */
+.error {
+  padding: 0.75rem 1rem;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-radius: var(--radius-md);
+  color: #FCA5A5;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: shake 0.4s var(--ease-out);
+  margin-top: -1rem;
+  margin-bottom: 1rem;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.success {
+  padding: 0.75rem 1rem;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  border-radius: var(--radius-md);
+  color: #86EFAC;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: successPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes successPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Hint ── */
+.hint {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 1rem;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+/* ── Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  .envelope,
+  .frontFlap,
+  .seal,
+  .pinSection,
+  .error,
+  .success {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .section {
+    padding: 3rem 1rem;
+    min-height: auto;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .envelope {
+    width: 240px;
+    height: 160px;
+  }
+
+  .pinDigit {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+}

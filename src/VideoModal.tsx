@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import styles from './VideoModal.module.css'
+import birthdayVideo from "./assets/video/birthday-surprise.mp4";
 
 interface VideoModalProps {
   onClose: () => void
@@ -92,7 +93,7 @@ const VideoModal: React.FC<VideoModalProps> = ({ onClose }) => {
             controls={false}
             aria-label="Birthday surprise video"
           >
-            <source src="src/assets/video/birthday-surprise.mp4" type="video/mp4" />
+            <source src={birthdayVideo} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
         </div>
